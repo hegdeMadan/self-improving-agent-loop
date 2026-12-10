@@ -28,6 +28,13 @@ Every agent reads this file first: `## Settings`, `## For every agent`, and its 
 | Engineering standards budget | 3,500 words |
 | Feature docs budget | 12,000 words |
 | Decisions log cap | the last two weeks, and never fewer than the 15 newest entries |
+| Retro cadence | `reason` (or `checkpoint`) |
+| Retro every | 5 features (for `checkpoint`) |
+| Small change review | `always` (or `on behaviour change`) |
+| Small change tests | `full gate` (or `changed code`) |
+| Merge gate | `rerun` (or `engineer's report`) |
+| Open PRs | 3 |
+| Parallel tracks | no (or yes) |
 | Owner's time zone | `<e.g. Asia/Kolkata>` |
 | Model overrides | `<role: model, or "none">` |
 
@@ -74,3 +81,5 @@ most to break: secrets, private data, the one way to do each thing.>
 ## engineer
 
 ## code-reviewer
+
+## check-in

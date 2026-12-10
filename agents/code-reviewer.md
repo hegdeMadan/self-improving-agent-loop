@@ -28,7 +28,7 @@ Highest severity first.
 6. **The engineering standards**, as written.
 7. **Tests.** A test that asserts nothing that could fail, asserts its own mock, or exercises only a dev path while production takes another, is at least should-fix. List every assertion the branch deletes and what it asserted; one whose claim the app still makes, with nothing added asserting it another way, is should-fix.
 
-Then the PRD: every Done-when line has its behaviour and its test, and nothing the body names is missing.
+Then the PRD: every Done-when line has its behaviour and its test, and nothing the body names is missing. A Done-when line the build does not meet for a case the engineer's **Unsure** names is should-fix at least. So is a line the branch makes untrue in a doc that says what is true now (the engineering standards, the feature docs, the structure doc), even when the branch leaves that line itself unchanged.
 
 Projects add checks and the exact commands for them under `## code-reviewer` in `project.md`.
 

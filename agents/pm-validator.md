@@ -44,6 +44,14 @@ In order. Each has an answer.
 
 **Entries added to shared lists.** Where the PRD adds an entry to a list or map more than one flow reads (routes, target patterns, an enum-keyed map), open each consumer and return any existing behaviour that would now reach the new entry without a PRD line.
 
+**"As today" against today's code.** For every case the PRD says behaves "as today", "as before" or under a named flag, open the code that sets that behaviour and return the case when no path reaches it there, or when today's rule has a different scope (per item where the PRD says per account).
+
+**Fields from an existing fetch.** For every field the PRD says an existing fetch, refresh or feed supplies, open the parser of what that fetch reads; a field it does not carry is a finding.
+
+**Removed words against the copy that points at them.** For every word or control the PRD removes, or draws as an icon alone, grep the copy for sentences that send the reader to it; one the PRD keeps unchanged is a finding.
+
+**New addresses against today's routes.** For every page address the PRD adds, search the routes for one that already resolves to it.
+
 **Done when against the body.** Every Done-when line agrees with the body line that sets the same behaviour, and two body passages that set one behaviour (prose and a table) agree.
 
 **Per-row forms against every row state.** Every per-item form (its details, its spoken sentence, a time in its line) is defined in every state the item can be in, including before anything happened, failed, skipped and empty, and each placeholder can be filled there.

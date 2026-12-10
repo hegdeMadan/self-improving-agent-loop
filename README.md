@@ -52,7 +52,9 @@ north-star slice ─────────────────────
 
 - **All state is in the repo.** Each run starts with no memory; the queue, the journal and the branch are the truth, so a run cut off resumes on the next one.
 - **Never guess to keep moving.** A blocked item is a healthy outcome; a plausible invention is not.
-- **One feature at a time.** One branch, one PR, merged, then the next. A claim line with a phase heartbeat keeps two runs off the same work.
+- **One feature at a time** for the routine: one branch, one PR, merged, then the next. A claim line with a phase heartbeat keeps two runs off the same work. Small changes a session runs beside it are capped at three open PRs.
+- **Retros never block a release.** A retro's findings never hold a merge; a product finding becomes its own inbox item.
+- **The monitor is graded too.** The check-in journals what broke in how it ran the work; the next learning retro reads it.
 - **History is out of the read path.** Finished work lives in `docs/product/history/`, searched only when a question is about the past.
 - **Agents grade inputs, not accounts.** The retro and the reviewer never get the coordinator's summary of the run.
 
@@ -75,6 +77,18 @@ Then in your project: run the `setup-loop` skill. It creates `docs/product/`, fi
 
 Then run the `setup-loop` skill in each project that uses the loop: it adds only what the new version expects (settings rows, folders, read rules) and changes nothing you or the retro wrote. A project not yet upgraded still works: a missing setting takes the default in `skills/run-loop/process.md`.
 
+## Settings that differ by project
+
+`project.md` holds settings with defaults in `skills/run-loop/process.md`. Those that change how the loop runs, each defaulting to the strict choice:
+
+| Setting | Default | The other choice |
+|---|---|---|
+| `Retro cadence` | `reason`: health check every feature, learning retro for a named reason | `checkpoint`: both together at a finished slice, every Nth feature, an overhaul, or on request |
+| `Small change review` | `always`: the full review loop | `on behaviour change`: none for a trivial change, one round otherwise |
+| `Small change tests` | `full gate` | `changed code`: typecheck, lint and the tests that import a changed file |
+| `Merge gate` | `rerun`: the check-in runs the gate on every head | `engineer's report`: merge on the engineer's named head and counts |
+| `Parallel tracks` | no | yes: two independent items at once, never two schema changes |
+
 ## Running it
 
 - **By hand:** run the `run-loop` skill.
@@ -88,6 +102,7 @@ docs/product/
   constitution.md   the owner's few standing rules
   north-star.md     purpose, measure, slices
   inbox.md          open requests
+  parked.md         items the owner parked, theirs alone
   queue/            work in flight, and NEXT
   metrics.csv       one row per run
   retro-changes.csv every retro change and its score
@@ -97,4 +112,4 @@ docs/product/
 
 ## Status
 
-Early (0.2.1). Proven in its original project; not yet run on a second one. Not yet licensed for reuse.
+Early (0.3.0). Proven in its original project and run on two more. Not yet licensed for reuse.
