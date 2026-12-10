@@ -23,7 +23,7 @@ private values>
 
 A defect it finds goes to `docs/product/inbox.md` as a `next` item, in the words the health check gives. Anything failing for more than a week, or across more than one area, goes first under **For the owner**.
 
-## Learning retro (when a reason in run-loop step 0b holds)
+## Learning retro (when `Retro cadence` calls for it: `process.md`, "Retros")
 
 ### Inputs, in order
 
@@ -31,8 +31,9 @@ A defect it finds goes to `docs/product/inbox.md` as a `next` item, in the words
 2. The PRD, `docs/product/history/queue/NN-slug.md`, above all **What we're not doing**, **Open, not decided**, `## Blocked`, `## Validator findings` and `## Code review`.
 3. Its screens, if any.
 4. The diff of its branch against its merge base.
-5. `docs/product/metrics.csv` rows and journal entries since the last learning retro (several features may lie between).
+5. `docs/product/metrics.csv` rows and journal entries since the last learning retro (several features may lie between). Under the `checkpoint` cadence, read inputs 1 to 4 for every feature finished since then, not only this one.
 6. `docs/product/retro-changes.csv`.
+7. `docs/product/history/journal/monitor.md`, the entries since the last learning retro: how the check-in ran the work. Claims to check, like every journal entry, against the PRs' dates and states.
 
 ### First, score the previous retros' changes
 
@@ -52,7 +53,7 @@ Then grade the loop, not only the feature, in a `**Loop review:**` block:
 
 - **Trend:** read all of `metrics.csv`. Are validator findings, review should-fixes, review rounds, block questions and duration per full-path feature falling across the last 5–10 features? If the rules are not moving the totals, say so plainly.
 - **Owner items:** earlier **For the owner** items still unanswered, with their age.
-- **Machinery:** PR wait for merge, runs that ended without work, stalls, cost per feature, and whether each step earned its cost.
+- **Machinery:** PR wait for merge, runs that ended without work, stalls, cost per feature, and whether each step earned its cost; and what broke in the check-in's own operation (input 7: an invalid or stalled gate, too many PRs in flight, a rule it broke, a check it never ran), and whether a rule in `project.md`'s `## check-in` covered it and was followed. A rule the check-in needs is a `**Machinery change:**` naming that section; you never edit it yourself.
 - **Rule debt:** role-section word counts, and how many of the newest changes amend an older rule rather than add one.
 
 ### Failure cases

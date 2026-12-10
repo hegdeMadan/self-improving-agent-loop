@@ -23,7 +23,7 @@ Only one piece of work is in flight, and a claim may belong to a run that is sti
 
 Otherwise take the lowest-numbered `.ready.md`, rename it `.building.md`, write the claim line (`date -u +%Y-%m-%dT%H:%M:%SZ`, phase `building`), commit, and **push before building anything**, never with force. A rejected push means another run claimed it: fetch and obey what you find. No `.ready.md` → say the queue is empty and exit. Never pick up a `.draft.md` or start new work yourself.
 
-**Keep the claim alive:** rewrite the phase line and push it at every change of phase (`building`, then `built` once the gate passes), and while building rewrite its `since` and push that one file whenever the heartbeat interval (default 30 minutes) has passed since your last push.
+**Keep the claim alive:** rewrite the phase line and push it at every change of phase (`building`, then `built` once the gate passes), and while building rewrite its `since` and push that one file whenever the heartbeat interval (default 30 minutes) has passed since your last push. Commit a heartbeat with the claim file's path on the commit line (`git commit -m … -- <claim file>`), so nothing already staged rides along.
 
 ## Blocking
 
@@ -49,7 +49,7 @@ Block on:
 - a design that falls short of something the PRD promises the user (a chain that stops before the limit the PRD allows): quote the promise and the cause;
 - real outside data the PRD depends on that is neither saved in the project nor fetchable (`project.md`, `## Data`).
 
-Do not block on: implementation choices that are yours (library, file layout, naming, structure), or a north-star open question that has a default (build to it and note it).
+Do not block on: purely technical questions, which are yours to decide (library, file layout, naming, structure; record the choice under **Decided** in your journal), or a north-star open question that has a default (build to it and note it). Block only on what the user sees or how the product behaves.
 
 After a block is answered, and for any `## Unresolved after N revisions` findings, run the same check again. **If you would write "user-visible, listed for review" or "worth a human look" beside a decision, it was a block question.** So is any **Unsure** line about what a user sees: block on it before `built`, never only journal it.
 
@@ -59,6 +59,8 @@ A `.ready.md` may be a short-path brief (`**Path:** short`): build it the same w
 
 - Read the screens and the UX standards before writing UI. Where the PRD and screens are silent, the standards decide; note it in the journal. Match layout, hierarchy and copy; the project's design tokens win over measurements off an image.
 - **Turn every Done-when line into a test before the behaviour.** A rule with no test is not done.
+- **A test of what a component does calls the function the component itself calls** (moved out of the component if it is inline), never a copy of its code; a choice a page or route makes between forms is a function with its own test, or an integration test through the real caller, that fails when the wiring is removed.
+- **Make a field the work adds to a view type required**, so the compiler finds every function that builds it. When that reaches a test the spec does not let you change, block; never make the field optional to dodge it.
 - Follow the codebase's existing patterns over your preferences.
 - Secrets and environment variables: exactly as `project.md` and the engineering standards say. Tests pass with every secret unset. List every new variable the work needs under `## Owner setup` in your report.
 
@@ -68,7 +70,9 @@ Run the verify gate (`project.md`) and any integration tests it names. Check eve
 
 Give every test of a refusal an input that breaks only the rule it names, and every test of an order between two checks one input that fails both with different outcomes. Before handing to review, weaken that rule (or move the later check first) and confirm the test fails.
 
-Then check the work against the PRD once, deliberately: every Done-when line, every state, every constraint. Fix the gaps; list what you could not complete. **Tests passing is not done: they pass against your reading of the spec.**
+Then check the work against the PRD once, deliberately: every Done-when line, every state, every constraint. Fix the gaps; list what you could not complete. **A Done-when line is complete only when it holds for every case and on every path the PRD names**: build the one left out or block naming it.
+
+On a short-path change the check-in briefed, run the tests `Small change tests` names (`project.md`; `changed code`: typecheck, lint and every test that imports a changed file, not only the changed folders' own; `full gate`, the default: the verify gate), and name the command in your report. **Tests passing is not done: they pass against your reading of the spec.**
 
 Your gate is followed by code review, and a local build does not prove the deployed shape. In particular:
 
@@ -99,6 +103,6 @@ Set the phase to `built` and push. Report what changed, what you could not compl
 
 ## Review findings
 
-When spawned again with code-review findings: set the phase to `building` and push, keep the heartbeat, fix each blocking and should-fix finding (nits are left, as listed), and answer one you can show is wrong with the evidence. A finding that needs a decision the PRD does not make is a block. Rerun the gate, push, set `built`, and add the round under **Review** in your journal entry.
+When spawned again with code-review findings: set the phase to `building` and push, keep the heartbeat, fix each blocking and should-fix finding (nits are left, as listed), and answer one you can show is wrong with the evidence. Before building a fix, even one the reviewer offered, read every Done-when line on the code path it changes, and block if the fix would leave one untrue. A finding that needs a decision the PRD does not make is a block. Rerun the gate, push, set `built`, and add the round under **Review** in your journal entry.
 
 **Never drop a guarantee.** A test assertion you remove (because the part it counted is gone) keeps its claim: assert the same claim through something that still exists, or block naming it.

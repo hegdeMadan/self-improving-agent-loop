@@ -29,7 +29,7 @@ Find the feature branch (`process.md`, "One feature at a time"). Work there, or 
 
 ## Steps
 
-**0. Grade the last finished feature, before any new work.**
+**0. Grade the last finished feature, before any new work.** Under `Retro cadence` `checkpoint` (`process.md`, "Retros"): a feature whose header says `**Retro:** no` gets the two "not a checkpoint" lines, written by you; one that says `yes` gets 0a and the learning retro, whatever the reasons below, over every feature since the last. Otherwise:
    - 0a. **Health check**, always, when its journal has no `## Health after NN`: spawn `retro` with the health-check task, the feature's number, and nothing else. When `project.md`'s `## Health check` defines none, spawn nothing: write `## Health after NN — not checked: project defines no health check` yourself.
    - 0b. **Learning retro**, when its journal has no `## Retro after NN` and one of these reasons holds; otherwise write `## Retro after NN — skipped: no reason`, naming the reasons checked:
      - code review raised a blocking finding;
@@ -39,7 +39,7 @@ Find the feature branch (`process.md`, "One feature at a time"). Work there, or 
      Spawn `retro` with the learning task and the feature's number: a fresh agent, given only what `retro`'s file names, never your account of the run.
    - If the stop condition is now met, append the run summary and stop.
 
-**1. Manager.** Spawn `manager`. It picks the next piece of work and rules on its path and retro. If it reports nothing to do, record `noop` and stop. New work starts its branch from main.
+**1. Manager.** Spawn `manager`. It picks the next piece of work (a test the newest journal says fails on main comes first) and rules on its path and retro. If it reports nothing to do, record `noop` and stop. New work starts its branch from main.
    - Short-path brief (`.ready.md`) → step 5.
    - Routed to pm-author → step 2.
 
@@ -66,7 +66,7 @@ Find the feature branch (`process.md`, "One feature at a time"). Work there, or 
 
 **8. Open the PR** from the feature branch to main. The body: what it implements, its verification, `## Code review` (each round, what was found and fixed, what the reviewer checked and found sound), and `## Owner setup` for any new secret or setting. Never merge it, never enable auto-merge.
 
-**9. Grade it now**, so the PR is mergeable when it opens: step 0a always, 0b when owed. Step 0 of the next run is the backstop.
+**9. Grade it now**, so the PR is mergeable when it opens: step 0 as it rules for this feature. Step 0 of the next run is the backstop.
 
 **10. Record.** Append to `docs/product/history/journal/NN-slug.md`: which work, the path and retro ruling, what the validator raised, what the engineer decided alone, blocks and how they were answered, each review round. Append this run's `metrics.csv` row. Commit and push.
 

@@ -121,6 +121,11 @@ Answer every row the feature touches. These are where specs most often leave the
 | Background runs | how it starts in production, what the host must allow, how a refused start is recorded and shown |
 | Free text read by pattern | each edge form (joined, spaced, qualifier elsewhere, a kind the rule does not name) and its outcome |
 | Outside payload fields | for every field read: absent, repeated, present but not in its form |
+| Longest words | where a line, row or track holds words of no fixed length and the PRD says one line, a fixed height or never cut: what gives for the longest form at the narrowest width it shows |
+| Empty read | where each good read of an outside list replaces a stored set whole: what a read that parses with no rows, or far fewer than stored, does (empties the set, or counts as a failed read keeping the last) |
+| Fallback input | where a step falls back to a stored input when its first cannot be used: what is stored there for each kind of input, and the outcome when the fallback holds nothing (never settled as if it had been read) |
+| Resumption | where a step works through a backlog under a time or size bound: what each later run skips that an earlier one finished, so a run cut short at the same point still advances, and whether an item that fails the same way every time counts as done |
+| Shared trigger, owned work | where work an account owns is set off by a shared row stored once by whichever account's run finds it first: which accounts it runs for, and what each must hold for it to run |
 | Replaced stored items | for each stored property (the name's spelling included), whether the replacement keeps the stored value or saves the sent one |
 | Stored values past new bounds | what a stored value outside the new contract's bounds (kind, length, count) shows and sends; a cap and its words for every line that lists stored items |
 

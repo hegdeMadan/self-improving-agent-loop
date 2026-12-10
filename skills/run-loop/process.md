@@ -12,12 +12,15 @@ docs/product/
   constitution.md   the owner's standing rules (few, and only the owner adds one)
   north-star.md     what the product is for and its slices, in order
   inbox.md          the owner's open requests
+  parked.md         items the owner parked, theirs alone to read
   queue/            work in flight only, plus NEXT (the next free number)
   metrics.csv       one row per run
   retro-changes.csv one row per change a retro made, scored by the next retro
   upstream.md       proposed changes to the loop itself, written by a person (the retro fixes the loop in project.md or a Machinery change instead)
   history/          finished work: queue/, journal/, inbox-done.md, lessons.md
 ```
+
+**`parked.md` is the owner's alone.** No agent reads it or picks work from it. An item the owner parks (they are planning it, may redesign what it touches, or must decide a question only they can) moves there from the inbox, unchanged, with `PARKED` and the reason at its start; the owner moves it back.
 
 **`history/` is out of the read path.** No agent reads or searches it unless its task is about the past (a retro reading its own feature's journal, a question like "why was this removed"). Then it searches, and never reads a file whole.
 
@@ -51,6 +54,13 @@ A setting `project.md` does not have (a project set up by an older version of th
 | Feature docs budget | 12,000 words |
 | Decisions log cap | the last two weeks, and never fewer than the 15 newest entries |
 | Structure doc | none |
+| Retro cadence | `reason` |
+| Retro every | 5 features (for `checkpoint`) |
+| Small change review | `always` |
+| Small change tests | `full gate` |
+| Merge gate | `rerun` |
+| Open PRs | 3 |
+| Parallel tracks | no |
 
 ## The queue
 
@@ -76,7 +86,14 @@ The manager rules on every piece of work before anything starts.
 - **Short path:** the manager writes a brief as `.ready.md`; the engineer builds it, code-reviewer reviews it. No PRD, no screens, no validator.
 - **Full path:** pm-author writes a PRD, ui-designer draws it (when the project has a UI and the owner has not drawn it), pm-validator checks it, the engineer builds it, code-reviewer reviews it.
 
-The learning retro runs only for a reason (run-loop step 0b). The health check runs after every finished piece of work.
+## Retros
+
+The health check and the learning retro (the `retro` agent) are the loop's grading. When they run is the `Retro cadence` setting:
+
+- **`reason`** (default): the health check after every finished piece of work; the learning retro only for a reason (run-loop step 0b).
+- **`checkpoint`**: both run together, and only at a **major checkpoint**: the feature that finishes a north-star slice, the Nth feature finished since the last learning retro (`Retro every`, default 5, short-path features included), an overhaul (a feature that rewrites a whole screen or a core computation), or the owner asking for one. The manager rules it `**Retro:** yes`. The learning retro then covers every feature finished since the last one, not only this one. Every other feature gets neither: the coordinator writes `## Health after NN — not run: not a checkpoint` and `## Retro after NN — skipped: not a checkpoint`, so the record stays complete.
+
+**Retros never block a release.** A retro's findings never hold a merge. A finding about the product is split out as its own inbox item and built like any other change. What a PR owes before it merges is that its grading was written, not that its findings were acted on.
 
 ## One feature at a time
 
@@ -84,6 +101,12 @@ The learning retro runs only for a reason (run-loop step 0b). The health check r
 - At most one such branch is open. No run starts new work while one exists, or while its PR is open.
 - **Find the feature branch first:** `git fetch origin`; the current one is the branch with the prefix on origin that is not yet merged into main (`git merge-base --is-ancestor` fails). There is at most one.
 - The routine never merges and never pushes to main. Every PR targets main; the check-in merges.
+
+This binds the loop's routine. A session working outside it (the check-in, an owner's small change, an urgent fix) also caps what is in flight:
+
+- **At most `Open PRs` (default 3) open PRs** that the session drives. At the cap, record each new request in the inbox and start it when a slot frees, oldest first; only an `urgent` item starts at once. Prefer finishing a PR over opening another.
+- **Parallel tracks** (`Parallel tracks`, default no): when yes, two independent items may run at once, each with its own engineer and branch, when they touch different areas; never two that change the schema at once.
+- **A small change waits for work in flight that changes the same files.** Before briefing one, check the `.ready.md` and `.building.md` files for the files it touches; when one changes them, hold the small change until it merges.
 
 ## Never run the same work twice
 
@@ -97,7 +120,8 @@ A `.building.md` carries its claim in its first line:
 
 - **Claiming is a push, and the push is the lock.** Write the claim, commit, and `git push` without force, before any work. If the push is rejected because the branch moved, another run claimed it first: fetch and obey the claim you find.
 - **Phases:** `claimed`, `prd`, `screens`, `validated`, `building`, `built`, `review`. Rewrite the one line at every change of phase and push it.
-- **Heartbeat:** a long step rewrites the line's `since` to now and pushes it whenever the heartbeat interval (`project.md`, default 30 minutes) has passed since its last push.
+- **Heartbeat:** a long step rewrites the line's `since` to now and pushes it whenever the heartbeat interval (`project.md`, default 30 minutes) has passed since its last push. Commit it with the claim file's path on the commit line (`git commit -m … -- <claim file>`), so nothing already staged rides along.
+- **A claim whose PR has merged** is finished work: the next run that sees one moves it to `history/queue/` with its journal, rather than leaving it as work in flight.
 - **A claim is live** while its phase is younger than the claim timeout (`project.md`, default 40 minutes). Not yours and live: exit as `noop`, `another run in progress`. Not yours and older: the run died; take it over by rewriting the line with your session id, phase and the time now.
 - The test is the phase's age, never the branch's last push: a healthy build goes a long time without one.
 - A `.building.md` with no claim line may be taken over.
@@ -128,7 +152,7 @@ The loop stops when all of these hold:
 
 1. every slice in `north-star.md` is marked `✅ built`;
 2. `queue/` holds nothing but `NEXT`;
-3. the last finished feature has its health check, and its learning retro when one was owed;
+3. the last finished feature has its `## Health after NN` and `## Retro after NN` lines, each the block or the line saying why it did not run ("Retros");
 4. `inbox.md` has no open item that is not `PARKED`.
 
 Then the run appends the run summary (`metrics.md`) and stops. A slice blocked on data only the owner can provide is not a stop: it stays blocked, the journal names exactly what it needs, and the loop carries on with whatever else it can answer.

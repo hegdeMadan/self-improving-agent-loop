@@ -12,7 +12,7 @@ The owner's requests, ideas and reports, in their own words, waiting for the loo
 | `next` | a change to something already built | the manager, before the next slice |
 | `later` | a new idea | the manager, once no `next` item or slice waits |
 
-An item beginning `PARKED` is the owner's: the loop skips it until the owner removes the word.
+An item the owner parks moves, unchanged, with `PARKED` and the reason at its start, to `parked.md`, which only the owner reads. Everything here is open work.
 
 When an item is routed or fixed it moves, unchanged, to the top of `history/inbox-done.md` with ` → <queue/NN-slug or PR link>`.
 
